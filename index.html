@@ -1,1 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashtavakra Samhita - The Song of Self-Realization</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00d2ff 0%, #3a7bd5 100%);
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: slideIn 0.5s ease-out;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .card.intro::before { background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%); }
+        .card.chapter::before { background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%); }
+        .card.wisdom::before { background: linear-gradient(90deg, #fa709a 0%, #fee140 100%); }
+        .card.conclusion::before { background: linear-gradient(90deg, #30cfd0 0%, #330867 100%); }
+
+        .card-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            color: #333;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .card h3 {
+            color: #555;
+            font-size: 1.3em;
+            margin: 20px 0 10px 0;
+        }
+
+        .card p, .card ul {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-size: 1.05em;
+        }
+
+        .card ul {
+            padding-left: 20px;
+        }
+
+        .card li {
+            margin-bottom: 10px;
+        }
+
+        .quote {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            font-style: italic;
+            border-left: 4px solid #f5576c;
+            color: #333;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 30px;
+            position: sticky;
+            bottom: 20px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-prev {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .counter {
+            text-align: center;
+            color: white;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @media (max-width: 600px) {
+            .header h1 { font-size: 1.8em; }
+            .header p { font-size: 1em; }
+            .card { padding: 20px; }
+            .card h2 { font-size: 1.4em; }
+            .btn { padding: 12px 20px; font-size: 1em; }
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🕉️ Ashtavakra Samhita</h1>
+            <p>The Song of Self-Realization</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress"></div>
+        </div>
+
+        <div class="counter" id="counter">Card 1 of 25</div>
+
+        <div id="cardContainer"></div>
+
+        <div class="navigation">
+            <button class="btn btn-prev" id="prevBtn" onclick="prevCard()">← Previous</button>
+            <button class="btn btn-next" id="nextBtn" onclick="nextCard()">Next →</button>
+        </div>
+    </div>
+
+    <script>
+        const cards = [
+            {
+                type: 'intro',
+                number: '',
+                title: '',
+                content: `
+                    <div style="text-align: center; padding: 20px 0;">
+                        <div style="font-size: 3em; margin-bottom: 20px;">🕉️</div>
+                        <h1 style="font-size: 2.5em; color: #667eea; margin-bottom: 10px; font-weight: bold;">Ashtavakra Samhita</h1>
+                        <p style="font-size: 1.3em; color: #764ba2; font-style: italic; margin-bottom: 30px;">The Song of Self-Realization</p>
+                        
+
+                        
+                        <div class="quote" style="margin-top: 30px;">
+                            A profound dialogue on the nature of Self and ultimate liberation
+                        </div>
+                        
+                        <p style="margin-top: 25px; color: #666; font-size: 1.1em;">
+                            <strong>20 Chapters</strong> • <strong>298 Verses</strong> • <strong>Advaita Vedanta</strong>
+                        </p>
+                        
+                        <p style="margin-top: 20px; color: #999; font-size: 0.95em;">
+                            Tap right side to begin the journey →
+                        </p>
+                    </div>
+                `
+            },
+            {
+                type: 'intro',
+                number: 'Introduction',
+                title: 'Ashtavakra Samhita',
+                content: `
+                    <p>Also known as <span class="highlight">Ashtavakra Gita</span>, this is one of the most profound texts of Advaita Vedanta philosophy.</p>
+                    <p>It presents a direct, uncompromising path to Self-realization through a dialogue between the sage Ashtavakra and King Janaka of Mithila.</p>
+                    <div class="quote">"You are not the body, mind, or intellect. You are the witness of these - pure consciousness itself."</div>
+                `
+            },
+            {
+                type: 'intro',
+                number: 'The Sage',
+                title: 'Who was Ashtavakra?',
+                content: `
+                    <p><span class="highlight">Ashtavakra</span> means "eight bends" - he was born with eight physical deformities.</p>
+                    <p>Despite his unusual appearance, he possessed extraordinary spiritual wisdom and became the guru of King Janaka.</p>
+                    <p>His teaching demonstrates that <span class="highlight">true wisdom transcends physical form</span> and social status.</p>
+                `
+            },
+            {
+                type: 'intro',
+                number: 'The Text',
+                title: 'Structure & Teaching Style',
+                content: `
+                    <p>📖 <strong>20 Chapters</strong> with 298 verses total</p>
+                    <p>💎 Focuses on <span class="highlight">Jnana (Knowledge)</span> path exclusively</p>
+                    <p>⚡ Direct, radical approach - no gradual practices</p>
+                    <p>🎯 Emphasizes immediate recognition of one's true nature</p>
+                    <p>Unlike the Bhagavad Gita's balanced approach, this text presents the most uncompromising form of non-dualism.</p>
+                `
+            },
+            {
+                type: 'chapter',
+                number: 'Chapter 1',
+                title: 'Self-Realization (Atma-bodha)',
+                content: `
+                    <p>King Janaka asks: How to attain knowledge, liberation, and dispassion?</p>
+                    <p>Ashtavakra's radical answer:</p>
+                    <div class="quote">You are not the body, mind, or intellect. You are the witness - pure consciousness that illuminates all.</div>
+                    <p>Liberation is not achieved but <span class="highlight">recognized</span>. You are already free - simply realize it!</p>
+                `
+            },
+            {
+                type: 'chapter',
+                number: 'Chapter 2',
+                title: 'Joy of Self-Realization (Atmananda)',
+                content: `
+                    <p>Janaka responds with ecstasy:</p>
+                    <div class="quote">"I am the infinite ocean, and the universe is just a wave within me!"</div>
+                    <p>He sees bondage and liberation, virtue and vice as mere <span class="highlight">concepts</span> that don't touch his true nature.</p>
+                    <p>All phenomena appear and disappear in him like waves in the ocean or dreams in consciousness.</p>
+                `
+            },
+            {
+                type: 'chapter',
+                number: 'Chapter 3',
+                title: 'Test of Self-Knowledge (Pariksha)',
+                content: `
+                    <p>Characteristics of the liberated sage (jivanmukta):</p>
+                    <ul>
+                        <li>Unaffected by praise or blame</li>
+                        <li>Free from desire and aversion</li>
+                        <li>Sees everything as the Self</li>
+                        <li>May appear to act but has no sense of doership</li>
+                        <li>Remains peaceful regardless of circumstances</li>
+                    </ul>
+                `
+            },
+            {
+                type: 'chapter',
+                number: 'Chapter 4',
+                title: 'Glory of the Self (Mahima)',
+                content: `
+                    <p>The nature of the Self:</p>
+                    <p>✨ Infinite, eternal, unchanging</p>
+                    <p>✨ Neither born nor dies</p>
+                    <p>✨ The entire universe exists within it</p>
+                    <div class="quote">All dualities - existence and non-existence, unity and diversity - are transcended in the Self.</div>
+                    <p>The wise recognize that <span class="highlight">nothing ever really happens</span> - all change is apparent, not real.</p>
+                `
+            },
+            {
+                type: 'chapter',
+                number: 'Chapter 5',
+                title: 'Dissolution (Laya)',
+                content: `
+                    <p>The dissolution of the separate ego-sense:</p>
+                    <p>Even meditation, knowledge, and the sense of being liberated eventually dissolve.</p>
+                    <p>There's no meditator, no meditation, no object - <span class="highlight">all merge into one reality</span>.</p>
+                    <p>The sage transcends even the concept of enlightenment itself.</p>
+                `
+            },
+            {
+                type: 'chapter',
+                number: 'Chapter 6',
+                title: 'Nature (Prakriti)',
+                content: `
+                    <p>The enlightened one understands that all actions occur through <span class="highlight">nature (prakriti)</span> while the Self remains uninvolved.</p>
+                    <p>Eating, sleeping, speaking - all happen automatically without a personal doer.</p>
+                    <div class="quote">Like wind moving through trees, nature operates through the body-mind.</div>
+                `
+            },
+            {
+                type: 'chapter',
+                number: 'Chapter 7',
+                title: 'Peace (Shanti)',
+                content: `
+                    <p>The profound peace of the realized being:</p>
+                    <p>🕊️ Not dependent on circumstances</p>
+                    <p>🕊️ The very nature of the Self</p>
+                    <p>🕊️ No preferences, no desires for outcomes</p>
+                    <p>True peace comes not from controlling circumstances but from <span class="highlight">recognizing one's nature as the unchanging witness</span>.</p>
+                `
+            },
+            {
+                type: 'chapter',
+                number: 'Chapter 8',
+                title: 'Liberation (Moksha)',
+                content: `
+                    <p>What liberation actually is:</p>
+                    <div class="quote">Moksha isn't going somewhere or becoming something - it's recognizing what already is.</div>
+                    <p>You were <span class="highlight">never bound</span>, so liberation is simply removing the false notion of bondage.</p>
+                    <p>Like space never stained by clouds, consciousness has never been touched by any experience.</p>
+                `
+            },
+            {
+                type: 'chapter',
+                number: 'Chapter 9',
+                title: 'Detachment (Vairagya)',
+                content: `
+                    <p>True detachment isn't forced renunciation but <span class="highlight">natural disinterest arising from wisdom</span>.</p>
+                    <p>When one recognizes the Self, attachments fall away like dry leaves from a tree.</p>
+                    <p>The sage doesn't fight desires but simply sees through the illusion that external things can provide lasting fulfillment.</p>
+                    <p>True vairagya is recognizing that <span class="highlight">you are already complete</span>.</p>
+                `
+            },
+            {
+                type: 'chapter',
+                number: 'Chapter 10',
+                title: 'Quietude (Shama)',
+                content: `
+                    <p>Inner stillness arises naturally when one stops identifying with thoughts and emotions.</p>
+                    <p>The sage doesn't try to control or suppress the mind but simply <span class="highlight">remains as the witness</span>.</p>
+                    <div class="quote">Like waves settling when wind stops, the mind naturally becomes still in witnessing awareness.</div>
+                `
+            },
+            {
+                type: 'chapter',
+                number: 'Chapter 11',
+                title: 'Wonder (Vismaya)',
+                content: `
+                    <p>Janaka expresses amazement at the paradoxical nature of reality:</p>
+                    <p>✨ Doing nothing yet everything happens</p>
+                    <p>✨ Possessing nothing yet lacking nothing</p>
+                    <p>✨ The infinite appears as the finite</p>
+                    <p>He's astonished that what is so obvious (the Self) could have been overlooked for so long!</p>
+                `
+            },
+            {
+                type: 'chapter',
+                number: 'Chapter 12',
+                title: 'The Great Being (Mahatma)',
+                content: `
+                    <p>Marks of the truly great soul:</p>
+                    <ul>
+                        <li>Transcended all duality</li>
+                        <li>May appear ordinary in activities</li>
+                        <li>Free from spiritual pride</li>
+                        <li>Doesn't consider themselves enlightened or superior</li>
+                        <li>Sees no difference between self and others</li>
+                    </ul>
+                `
+            },
+            {
+                type: 'chapter',
+                number: 'Chapter 13',
+                title: 'As One Pleases (Yatheccha)',
+                content: `
+                    <p>The spontaneous, unconditioned behavior of the liberated sage:</p>
+                    <p>Actions arise spontaneously from <span class="highlight">wisdom</span>, not from personal desire or social conditioning.</p>
+                    <p>May appear inconsistent by worldly standards - sometimes active, sometimes inactive, sometimes social, sometimes withdrawn.</p>
+                    <p>Free to be as they please because they have no investment in any particular identity.</p>
+                `
+            },
+            {
+                type: 'chapter',
+                number: 'Chapter 14',
+                title: 'Tranquility (Shanti)',
+                content: `
+                    <p>The sage's tranquility isn't disturbed by life's ups and downs:</p>
+                    <p>Success and failure, health and illness, praise and blame - all witnessed with <span class="highlight">equal serenity</span>.</p>
+                    <div class="quote">This peace isn't cultivated through effort but revealed when false identifications drop away.</div>
+                `
+            },
+            {
+                type: 'chapter',
+                number: 'Chapter 15',
+                title: 'The Self (Atma Tattva)',
+                content: `
+                    <p>Profound exposition on the nature of the Self:</p>
+                    <p>🔹 Beyond all concepts and descriptions</p>
+                    <p>🔹 Not this, not that (neti neti)</p>
+                    <p>🔹 Has no qualities, yet source of all</p>
+                    <p>🔹 Both nothing (no-thing) and everything</p>
+                    <p>The awareness in which all experiences arise and subside, <span class="highlight">itself never changing</span>.</p>
+                `
+            },
+            {
+                type: 'chapter',
+                number: 'Chapter 16',
+                title: 'Absorption (Samadhi)',
+                content: `
+                    <p>Samadhi is not a special state to achieve but the <span class="highlight">natural condition of the Self</span>.</p>
+                    <p>The sage is always in samadhi because they're always established in the Self - whether in activity or rest.</p>
+                    <p>True samadhi isn't cessation of activity but recognition of one's nature as pure consciousness, unchanged through waking, dreaming, and deep sleep.</p>
+                `
+            },
+            {
+                type: 'chapter',
+                number: 'Chapter 17',
+                title: 'Self-Praise (Atma Prashansa)',
+                content: `
+                    <p>Janaka celebrates his realization:</p>
+                    <div class="quote">He praises his own nature as the Self - not from ego but from recognition of the magnificence of consciousness.</div>
+                    <p>He declares his freedom from all limitations, his transcendence of time and space, his nature as the infinite.</p>
+                    <p>Self-recognition brings recognition of one's <span class="highlight">true greatness as the absolute</span>.</p>
+                `
+            },
+            {
+                type: 'chapter',
+                number: 'Chapter 18',
+                title: 'Dispassion (Moksha Samsthiti)',
+                content: `
+                    <p>The state of the liberated being:</p>
+                    <p>Completely free from attachment and aversion, with no preferences regarding life or death, pleasure or pain.</p>
+                    <p>Not unfeeling, but <span class="highlight">not identified</span> with the body-mind's reactions.</p>
+                    <div class="quote">Like space that accommodates all without being altered by anything.</div>
+                `
+            },
+            {
+                type: 'chapter',
+                number: 'Chapter 19',
+                title: 'Vision of Self (Svarupanusandhana)',
+                content: `
+                    <p>Constant recognition of the Self:</p>
+                    <p>Always remember your true nature as consciousness, regardless of circumstances.</p>
+                    <p>This remembrance isn't a mental activity but a <span class="highlight">resting in one's essential being</span>.</p>
+                    <p>Liberation isn't found in any particular experience but in the recognition of that which experiences all experiences.</p>
+                `
+            },
+            {
+                type: 'chapter',
+                number: 'Chapter 20',
+                title: 'Liberation (Svabhava)',
+                content: `
+                    <p>The ultimate teaching:</p>
+                    <div class="quote">One's true nature (svabhava) is absolute freedom.</div>
+                    <p>The sage is beyond all paths, practices, and attainments.</p>
+                    <p>The Self is already free, has always been free, and will always be free.</p>
+                    <p>There's <span class="highlight">nothing to do, nowhere to go, nothing to become</span>. You simply ARE what you have always been.</p>
+                `
+            },
+            {
+                type: 'wisdom',
+                number: 'Key Teaching 1',
+                title: 'The Core Message',
+                content: `
+                    <div class="quote">"You are already the Self, already free, already complete."</div>
+                    <p>The Ashtavakra Gita doesn't prescribe practices or stages. It points <span class="highlight">immediately to the truth</span>.</p>
+                    <p>The apparent journey from ignorance to enlightenment is itself an illusion.</p>
+                    <p>There's only the recognition of what has always been true.</p>
+                `
+            },
+            {
+                type: 'conclusion',
+                number: 'Conclusion',
+                title: 'The Direct Path',
+                content: `
+                    <p>The Ashtavakra Samhita presents one of the most direct teachings on non-duality ever written.</p>
+                    <h3>Key Takeaways:</h3>
+                    <ul>
+                        <li>You are pure consciousness, not the body-mind</li>
+                        <li>Liberation is recognition, not achievement</li>
+                        <li>You were never bound - bondage is an illusion</li>
+                        <li>The Self is eternal, infinite, unchanging</li>
+                        <li>Nothing needs to be done - simply BE</li>
+                    </ul>
+                    <div class="quote">🕉️ Om Shanti Shanti Shanti 🕉️</div>
+                `
+            }
+        ];
+
+        let currentCard = 0;
+
+        function renderCard() {
+            const card = cards[currentCard];
+            const container = document.getElementById('cardContainer');
+            container.innerHTML = `
+                <div class="card ${card.type}">
+                    <div class="card-number">${card.number}</div>
+                    <h2>${card.title}</h2>
+                    ${card.content}
+                </div>
+            `;
+
+            document.getElementById('prevBtn').disabled = currentCard === 0;
+            document.getElementById('nextBtn').disabled = currentCard === cards.length - 1;
+            
+            const progress = ((currentCard + 1) / cards.length) * 100;
+            document.getElementById('progress').style.width = progress + '%';
+            
+            document.getElementById('counter').textContent = `Card ${currentCard + 1} of ${cards.length}`;
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function nextCard() {
+            if (currentCard < cards.length - 1) {
+                currentCard++;
+                renderCard();
+            }
+        }
+
+        function prevCard() {
+            if (currentCard > 0) {
+                currentCard--;
+                renderCard();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextCard();
+            if (e.key === 'ArrowLeft') prevCard();
+        });
+
+        // Touch/click navigation on card area
+        const cardContainer = document.getElementById('cardContainer');
+        cardContainer.addEventListener('click', (e) => {
+            const rect = cardContainer.getBoundingClientRect();
+            const clickX = e.clientX - rect.left;
+            const width = rect.width;
+            
+            // Left third of screen goes back, right two-thirds go forward
+            if (clickX < width / 3) {
+                prevCard();
+            } else {
+                nextCard();
+            }
+        });
+
+        // Touch swipe support
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        cardContainer.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        cardContainer.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            if (touchEndX < touchStartX - swipeThreshold) {
+                nextCard(); // Swipe left
+            }
+            if (touchEndX > touchStartX + swipeThreshold) {
+                prevCard(); // Swipe right
+            }
+        }
+
+        renderCard();
+    </script>
+</body>
+</html>
